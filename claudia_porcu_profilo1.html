@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profilo RNS — Claudia Porcu — FlowStep Longevity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #F7F4EF;
+    color: #2C2C2C;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .page-header {
+    background: #4A7C59;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .page-header-brand { color: #FFFFFF; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; letter-spacing: 0.5px; }
+  .page-header-sub { color: rgba(255,255,255,0.70); font-family: 'DM Sans', sans-serif; font-size: 13px; margin-top: 4px; letter-spacing: 0.8px; }
+  .header-badge {
+    border: 1px solid rgba(255,255,255,0.40);
+    border-radius: 20px;
+    padding: 5px 16px;
+    color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  /* CONTENUTO */
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  /* INTESTAZIONE PROFILO */
+  .profile-label {
+    display: inline-block;
+    background: #F0EDE8;
+    border: 0.5px solid #E8E4DE;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #8A8578;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .profile-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #2C2C2C;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .profile-subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #8A8578;
+    margin-bottom: 20px;
+  }
+  .section-divider {
+    border: none;
+    border-bottom: 0.5px solid #E8E4DE;
+    margin: 0 0 32px 0;
+  }
+
+  /* SEZIONI */
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8A8578;
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #2C2C2C;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .section-block { margin-bottom: 40px; }
+
+  /* GRID METRICHE */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .metric-card {
+    background: #F0EDE8;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+  }
+  .metric-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: #8A8578;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .metric-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #2C2C2C;
+    font-weight: 400;
+  }
+
+  /* BARRE INTENSITÀ */
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .bar-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #5A5A5A;
+    width: 160px;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 5px;
+    background: #E8E4DE;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .bar-score {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #5A5A5A;
+    width: 32px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* TAG PILL */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .pill {
+    border: 0.5px solid #E8E4DE;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    color: #5A5A5A;
+    background: #FFFFFF;
+  }
+
+  /* ANELLO RNS */
+  .rns-ring-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .rns-ring-text {}
+  .rns-ring-heading {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #8A8578;
+    margin-bottom: 4px;
+  }
+  .rns-ring-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    color: #5A5A5A;
+    line-height: 1.5;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    border-left: 2px solid #4A7C59;
+    background: #EAF4EE;
+    padding: 0.85rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+  }
+  .highlight-box p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #2C2C2C;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* TESTO SEZIONE */
+  .body-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    color: #5A5A5A;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+
+  /* CARD ZONA */
+  .zone-card {
+    border: 0.5px solid #E8E4DE;
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 12px;
+    background: #FFFFFF;
+  }
+  .zone-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .zone-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .zone-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #2C2C2C;
+  }
+  .zone-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    color: #5A5A5A;
+    line-height: 1.65;
+  }
+
+  /* PILL STILE */
+  .style-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 20px 0;
+  }
+  .style-pill {
+    background: #F0EDE8;
+    border: 0.5px solid #E8E4DE;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #5A5A5A;
+  }
+
+  /* CARD PERCORSO */
+  .percorso-card {
+    border: 0.5px solid #E8E4DE;
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+    background: #FFFFFF;
+    margin-bottom: 16px;
+  }
+  .percorso-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: #8A8578;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .fase-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 0.5px solid #E8E4DE;
+  }
+  .fase-row:last-child { border-bottom: none; }
+  .fase-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #8A8578;
+    min-width: 24px;
+    line-height: 1.2;
+  }
+  .fase-content {}
+  .fase-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2C2C2C;
+    margin-bottom: 3px;
+  }
+  .fase-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #5A5A5A;
+    line-height: 1.5;
+  }
+
+  /* BOX CTA A */
+  .cta-box-a {
+    border: 2px solid #4A7C59;
+    background: #EAF4EE;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-top: 1rem;
+  }
+  .cta-title-a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: #4A7C59;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .cta-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #2C2C2C;
+    line-height: 1.65;
+    margin-bottom: 6px;
+  }
+  .cta-note {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #4A7C59;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+  .btn-a {
+    display: inline-block;
+    background: #4A7C59;
+    color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+  }
+
+  /* BOX CTA B */
+  .cta-box-b {
+    border: 0.5px solid #E8E4DE;
+    background: #F7F4EF;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-top: 0.75rem;
+  }
+  .cta-title-b {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: #2C2C2C;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .btn-b {
+    display: inline-block;
+    background: #2C2C2C;
+    color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    margin-top: 10px;
+  }
+
+  /* NOTA FINALE */
+  .nota-finale {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #8A8578;
+    font-style: italic;
+    line-height: 1.6;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  /* BOTTONE PDF */
+  .bottone-pdf {
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .bottone-pdf button {
+    background: #FFFFFF;
+    border: 1.5px solid #E8E4DE;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #2C2C2C;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .bottone-pdf button:hover { background: #F0EDE8; }
+
+  /* FOOTER */
+  .page-footer {
+    background: #2C2C2C;
+    padding: 24px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+  }
+  .footer-url {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.60);
+  }
+
+  /* TRIAGE ROSSO BANNER */
+  .triage-banner {
+    background: #FDEDEC;
+    border: 1.5px solid #c0392b;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .triage-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .triage-content {}
+  .triage-badge-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #c0392b;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .triage-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: #2C2C2C;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .triage-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    color: #5A5A5A;
+    line-height: 1.65;
+  }
+
+  @media print {
+    body { background: white; }
+    .no-print { display: none; }
+    .bottone-pdf { display: none; }
+    .page-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .triage-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .highlight-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cta-box-a { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .metric-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 600px) {
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .page-header { flex-direction: column; align-items: flex-start; }
+    .bar-label { width: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div>
+    <div class="page-header-brand">FlowStep Longevity</div>
+    <div class="page-header-sub">Metodo RNS™</div>
+  </div>
+  <div class="header-badge">Profilo di Ingresso RNS</div>
+</div>
+
+<!-- CONTENUTO -->
+<div class="content">
+
+  <!-- INTESTAZIONE PROFILO -->
+  <div class="profile-label">Profilo RNS — FlowStep Longevity</div>
+  <h1 class="profile-h1">Il tuo Profilo di Ingresso RNS™</h1>
+  <div class="profile-subtitle">Valutazione personalizzata &middot; Claudia &middot; 76 anni &middot; Roma</div>
+  <hr class="section-divider">
+
+  <!-- TRIAGE BANNER ROSSO -->
+  <div class="triage-banner">
+    <div class="triage-icon">&#9679;</div>
+    <div class="triage-content">
+      <div class="triage-badge-text">Triage ROSSO — Pausa cautelativa</div>
+      <div class="triage-heading">Prima di iniziare: un passaggio dal tuo medico</div>
+      <div class="triage-desc">Il tuo profilo include un dolore molto intenso a riposo e tensione nella zona del torace e della schiena anteriore. Il metodo richiede, in questi casi, di fermarsi un momento e ottenere il via libera dal medico prima di avviare qualsiasi attività. Non è una porta chiusa — è una precauzione che protegge il tuo percorso. La maggior parte delle persone in questa situazione inizia il percorso regolarmente dopo la visita.</div>
+    </div>
+  </div>
+
+  <!-- SEZIONE 1 — DATI ELABORATI -->
+  <div class="section-block">
+    <div class="section-label">Sezione 1</div>
+    <div class="section-title">Dati elaborati</div>
+
+    <!-- METRICHE -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Età (anni)</div>
+        <div class="metric-value">76</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">BMI</div>
+        <div class="metric-value">28.7</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Dolore VAS</div>
+        <div class="metric-value">10/10</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Resistenza</div>
+        <div class="metric-value">8/10</div>
+      </div>
+    </div>
+
+    <!-- BARRE -->
+    <div class="bar-row">
+      <div class="bar-label">Dolore a riposo (VAS)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:#c0392b;"></div></div>
+      <div class="bar-score">10/10</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Resistenza percepita</div>
+      <div class="bar-track"><div class="bar-fill" style="width:80%;background:#c0392b;"></div></div>
+      <div class="bar-score">8/10</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Inattività sedentaria</div>
+      <div class="bar-track"><div class="bar-fill" style="width:15%;background:#4A7C59;"></div></div>
+      <div class="bar-score">&lt;2h</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Energia giornaliera</div>
+      <div class="bar-track"><div class="bar-fill" style="width:50%;background:#D97706;"></div></div>
+      <div class="bar-score">A tratti</div>
+    </div>
+
+    <!-- TAG PILL -->
+    <div class="pill-group" style="margin-top:20px;">
+      <span class="pill">Dolore torace + schiena anteriore</span>
+      <span class="pill">Braccio sinistro (5/10)</span>
+      <span class="pill">Cinesiofobia braccio dx</span>
+      <span class="pill">Rigidità mattutina</span>
+      <span class="pill">Respiro libero</span>
+      <span class="pill">Cadute recenti (1–2)</span>
+      <span class="pill">AFA praticata</span>
+    </div>
+
+    <!-- ANELLO RNS -->
+    <div class="rns-ring-row">
+      <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="36" cy="36" r="28" fill="none" stroke="#E8E4DE" stroke-width="6"/>
+        <circle cx="36" cy="36" r="28" fill="none" stroke="#c0392b" stroke-width="6"
+          stroke-dasharray="176" stroke-dashoffset="140"
+          stroke-linecap="round" transform="rotate(-90 36 36)"/>
+        <text x="36" y="40" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="14" fill="#2C2C2C" font-weight="400">R</text>
+      </svg>
+      <div class="rns-ring-text">
+        <div class="rns-ring-heading">Indice RNS di ingresso</div>
+        <div class="rns-ring-desc">Profilo ad alta intensità sintomatologica. Il percorso è adattabile, ma richiede la valutazione medica come primo passo obbligatorio secondo il Metodo.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEZIONE 2 — COSA SIGNIFICA PER TE -->
+  <div class="section-block">
+    <div class="section-label">Sezione 2</div>
+    <div class="section-title">Cosa significa per te</div>
+
+    <p class="body-text">Claudia, quello che hai descritto nel questionario è un quadro complesso, e ci teneva a leggerlo con attenzione prima di dirti qualcosa. Il dolore che avverti a riposo, nella zona del torace e della schiena anteriore, è il segnale più importante che abbiamo rilevato: non perché sia definitivo, ma perché quel tipo di dolore, in quella posizione, merita una conferma medica prima di iniziare qualsiasi movimento strutturato.</p>
+
+    <div class="highlight-box">
+      <p>Il dolore toracico anteriore e alla schiena è incluso tra i segnali di precauzione della nostra procedura di sicurezza. Non è un giudizio sul tuo stato di salute — è una regola che applichiamo a tutti, senza eccezioni, per proteggere chi inizia il percorso.</p>
+    </div>
+
+    <p class="body-text">Accanto a questo, hai anche descritto una resistenza percepita molto alta (8/10) e difficoltà significative in movimenti quotidiani come salire le scale o camminare per dieci minuti. Questi elementi, sommati ai 76 anni e a 1–2 cadute recenti, confermano che il tuo ingresso nel percorso ha bisogno di un punto di partenza definito con il medico.</p>
+
+    <p class="body-text">C'è però qualcosa di importante da tenere presente: pratichi già attività fisica adattata, il respiro è libero, e la sedentarietà è minima. Questi sono segnali positivi che dicono molto della tua disponibilità e della tua capacità di muoverti nonostante il dolore. Sono risorse su cui lavoreremo.</p>
+
+    <div class="highlight-box">
+      <p>La motivazione che hai dichiarato — ritrovare autonomia e avere più energia — è esattamente quello su cui il percorso lavora in modo progressivo. È un punto di partenza concreto, non vago.</p>
+    </div>
+
+    <p class="body-text">Una volta ottenuto il via libera medico, il tuo percorso verrà costruito attorno alle tue zone di dolore, alla cinesiofobia che hai segnalato per il braccio destro, e alla necessità di ritrovare stabilità e sicurezza nel movimento quotidiano.</p>
+
+  </div>
+
+  <!-- SEZIONE 3 — IL TUO PUNTO DI PARTENZA -->
+  <div class="section-block">
+    <div class="section-label">Sezione 3</div>
+    <div class="section-title">Il tuo punto di partenza</div>
+
+    <div class="zone-card">
+      <div class="zone-card-header">
+        <div class="zone-dot" style="background:#c0392b;"></div>
+        <div class="zone-name">Zona 1 — Torace e schiena anteriore (priorità cautelativa)</div>
+      </div>
+      <div class="zone-desc">Il dolore in questa zona, segnalato a 7/10, è il punto da chiarire prima di ogni altra cosa. Una volta escluse cause che richiedono trattamento medico specifico, diventerà la prima area su cui lavorare con tecniche di decompressione dolce e respiro.</div>
+    </div>
+
+    <div class="zone-card">
+      <div class="zone-card-header">
+        <div class="zone-dot" style="background:#D97706;"></div>
+        <div class="zone-name">Zona 2 — Braccio sinistro + cinesiofobia braccio destro</div>
+      </div>
+      <div class="zone-desc">Il dolore al braccio sinistro (5/10) e la paura di alzare il braccio destro in alto formano un quadro coerente: il sistema nervoso ha imparato a proteggere i movimenti dell'arto superiore. Il lavoro partirà da qui, con movimenti piccoli e sicuri, senza mai forzare il range.</div>
+    </div>
+
+    <div class="style-pills">
+      <span class="style-pill">Sessioni guidate con istruttore</span>
+      <span class="style-pill">Movimenti di piccolo range</span>
+      <span class="style-pill">Lavoro sul diaframma</span>
+      <span class="style-pill">Equilibrio e stabilità</span>
+      <span class="style-pill">Progressione lentissima</span>
+      <span class="style-pill">Check-in frequenti</span>
+    </div>
+
+    <div class="highlight-box">
+      <p>Il Metodo non parte mai dal movimento difficile — parte sempre da quello possibile. Per te, nelle prime settimane, il lavoro sarà calibrare il sistema nervoso, non sfidarlo. La progressione verrà da sola, quando il corpo si sente al sicuro.</p>
+    </div>
+
+  </div>
+
+  <!-- SEZIONE 4 — I PROSSIMI PASSI -->
+  <div class="section-block">
+    <div class="section-label">Sezione 4</div>
+    <div class="section-title">I prossimi passi</div>
+
+    <p class="body-text">Prima di entrare nel percorso delle 12 settimane, c'è un passaggio preliminare necessario: la valutazione medica per le zone toracica e della schiena anteriore. Una volta ottenuto il via libera, il percorso inizia da dove sei — non da dove si presume tu debba essere.</p>
+
+    <div class="percorso-card">
+      <div class="percorso-label">Percorso RNS completo — 12 settimane (dopo via libera medico)</div>
+
+      <div class="fase-row">
+        <div class="fase-num">1</div>
+        <div class="fase-content">
+          <div class="fase-title">Settimane 1–3 · Reset e sicurezza</div>
+          <div class="fase-desc">Calibrazione del sistema nervoso. Movimenti di piccolo range per collo, spalle e tronco. Lavoro sul diaframma e sulla respirazione. Nessun esercizio in piedi senza appoggio. Obiettivo: ridurre la risposta di guardia al movimento.</div>
+        </div>
+      </div>
+
+      <div class="fase-row">
+        <div class="fase-num">2</div>
+        <div class="fase-content">
+          <div class="fase-title">Settimane 4–6 · Stabilità e propriocezione</div>
+          <div class="fase-desc">Introduzione progressiva di esercizi in piedi con supporto. Lavoro sull'equilibrio e sulla catena plantare. Prime torsioni elicoidali da seduta. Reintroduzione graduale del movimento del braccio destro in range sicuro.</div>
+        </div>
+      </div>
+
+      <div class="fase-row">
+        <div class="fase-num">3</div>
+        <div class="fase-content">
+          <div class="fase-title">Settimane 7–9 · Architettura del movimento</div>
+          <div class="fase-desc">Schemi di movimento funzionale: alzarsi dalla sedia, salire gradini, camminata strutturata. Lavoro sulla coordinazione arto superiore–inferiore. Riduzione progressiva del supporto negli esercizi in piedi.</div>
+        </div>
+      </div>
+
+      <div class="fase-row">
+        <div class="fase-num">4</div>
+        <div class="fase-content">
+          <div class="fase-title">Settimane 10–12 · Autonomia e longevità</div>
+          <div class="fase-desc">Integrazione degli schemi acquisiti nella vita quotidiana. Camminata prolungata. Costruzione della routine di auto-pratica mattutina. Valutazione finale degli outcome con confronto baseline.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA A -->
+    <div class="cta-box-a">
+      <div class="cta-title-a">Sessione di avvicinamento &middot; 39€</div>
+      <p class="cta-text">Una chiamata di 45 minuti con un istruttore certificato per leggere insieme il tuo profilo, capire cosa portare al medico, e definire il punto esatto da cui inizierai.</p>
+      <p class="cta-text">Per il tuo profilo, è il primo passo più sensato: ti permette di non muoverti da sola nelle prossime settimane.</p>
+      <p class="cta-note">I 39€ si scalano dal percorso completo se lo avvii entro 15 giorni dalla sessione.</p>
+      <a href="https://flowstep.it/il-percorso#sessione-di-avvicinamento" class="btn-a">Inizia da qui →</a>
+    </div>
+
+    <!-- CTA B -->
+    <div class="cta-box-b">
+      <div class="cta-title-b">Percorso completo RNS &middot; 199€</div>
+      <p class="cta-text">12 settimane di sessioni video strutturate, check-in settimanale, accesso alla community e supporto dell'istruttore certificato. Disponibile dopo il via libera medico, anche come passo successivo alla sessione di avvicinamento.</p>
+      <a href="https://flowstep.it/il-percorso#percorso-completo" class="btn-b">Scopri il percorso →</a>
+    </div>
+
+    <p class="nota-finale">Non c'è fretta. Il percorso è pensato per iniziare quando sei pronta — e per adattarsi a dove sei in quel momento, non a dove si suppone tu debba essere.</p>
+
+  </div>
+
+  <!-- BOTTONE PDF -->
+  <div class="bottone-pdf no-print">
+    <button onclick="window.print()">&#8595; Scarica il tuo Profilo PDF</button>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <div class="footer-brand">FlowStep Longevity — Metodo RNS™</div>
+  <div class="footer-url">flowstep.it</div>
+</div>
+
+</body>
+</html>
